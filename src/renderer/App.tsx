@@ -33,6 +33,12 @@ export function App() {
   const [confirm, setConfirm] = useState<Confirmation | null>(null)
   const [busy, setBusy] = useState(false)
   const [showDetails, setShowDetails] = useState(false)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const previousPage = useRef(page)
+  useEffect(() => {
+    if (page !== previousPage.current) heading.current?.focus()
+    previousPage.current = page
+  }, [page])
   const audio = useRef<AudioDirector | null>(null)
   const [shortcutDraft, setShortcutDraft] = useState<Preferences['shortcuts'] | null>(null)
   const selected =
@@ -161,7 +167,9 @@ export function App() {
         <header className="page-heading">
           <div>
             <span className="app-version">当前版本 v{snapshot.appVersion}</span>
-            <h1>{page === 'prepare' && active ? '当前渡夜' : titles[page][0]}</h1>
+            <h1 ref={heading} tabIndex={-1}>
+              {page === 'prepare' && active ? '当前渡夜' : titles[page][0]}
+            </h1>
             <p>
               {page === 'prepare' && active
                 ? '查看阶段进度，暂停或结束本次渡夜。'
@@ -175,6 +183,7 @@ export function App() {
             <button
               className="icon-button"
               aria-label={p.muted ? '取消静音' : '静音'}
+              aria-pressed={p.muted}
               title={p.muted ? '取消静音' : '静音'}
               onClick={() => pref({ muted: !p.muted })}
             >

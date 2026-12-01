@@ -78,7 +78,7 @@
   padding: 2px;
   border: 1px solid #bba784;
   border-radius: 50%;
-  background: #19283b;
+  background: #292521;
   box-shadow:
     0 0 0 1px #293448,
     0 2px 3px #060c1a77;
@@ -92,11 +92,11 @@
 }
 .dial-winder:hover,
 .dial-winder:focus-visible {
-  background: #33445b;
-  border-color: #ffedbf;
+  background: #49382f;
+  border-color: #f2d8bc;
 }
 .dial-winder:focus-visible {
-  outline: 2px solid #ffe5ae;
+  outline: 2px solid #ecc0a5;
   outline-offset: 2px;
 }
 .dial-readout {
@@ -107,9 +107,9 @@
   display: grid;
   justify-items: start;
   padding: 4px 5px 5px 7px;
-  color: #faf1d9;
-  border-inline-start: 1px solid #d9bc82;
-  background: linear-gradient(90deg, #111d30f2 32%, #152238d9 82%, transparent);
+  color: #faf9f5;
+  border-inline-start: 1px solid #d99777;
+  background: linear-gradient(90deg, #221e1bf2 32%, #2a231fd9 82%, transparent);
   text-shadow: 0 1px 2px #11192c;
   font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
   font-size: clamp(9px, 3.4vw, 15px);
@@ -132,7 +132,7 @@
 }
 .dial-readout small {
   font-size: clamp(8px, 2.8vw, 12px);
-  color: #ccd8e6;
+  color: #ded6ca;
 }
 .dial-detail {
   margin-top: 3px;
@@ -160,9 +160,9 @@
   justify-items: end;
   text-align: right;
   border-inline-start: 0;
-  border-inline-end: 1px solid #d9bc82;
+  border-inline-end: 1px solid #d99777;
   padding-inline: 5px 7px;
-  background: linear-gradient(270deg, #111d30f2 32%, #152238d9 82%, transparent);
+  background: linear-gradient(270deg, #221e1bf2 32%, #2a231fd9 82%, transparent);
 }
 
 .dial-accessible-progress {
